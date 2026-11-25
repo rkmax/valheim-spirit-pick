@@ -20,7 +20,7 @@ internal static class SpawnPatch
         { "Boar", "Boar" + Suffix },
     };
 
-    private static void Prefix(SpawnAbility __instance, Character owner, ItemDrop.ItemData item)
+    private static void Prefix(SpawnAbility __instance, Character owner)
     {
         if (owner == null || owner != Player.m_localPlayer)
             return;
@@ -32,7 +32,7 @@ internal static class SpawnPatch
         if (mode == "Random")
             return;
         GameObject pick = mode == "Fill"
-            ? Fill(__instance, prefabs, (Player)owner, item)
+            ? Fill(__instance, prefabs, (Player)owner)
             : Named(prefabs, Species[mode]);
         if (pick == null)
             return;
@@ -57,24 +57,23 @@ internal static class SpawnPatch
         return null;
     }
 
-    // The species with the fewest followers of this player still under the cap the game enforces
-    // (Tameable.UnsummonMaxInstances: item level per species), ties broken at random.
-    // Null when every species is full, so the vanilla pick replaces the oldest of a random species.
-    private static GameObject Fill(SpawnAbility ability, GameObject[] prefabs, Player player, ItemDrop.ItemData item)
+    // The species with the fewest followers of this player, ties broken at random, so casts rotate
+    // through the four animals. The cap is shared: every spirit animal lists the other three in
+    // m_summonNameBlockers, so Tameable.UnsummonMaxInstances counts all four against the staff's
+    // item level and unsummons the oldest of any species past it. Null when every species is at
+    // the ability's m_maxSpawned, leaving the vanilla pick.
+    private static GameObject Fill(SpawnAbility ability, GameObject[] prefabs, Player player)
     {
-        int cap = item != null && item.m_quality > 0 ? item.m_quality : 1;
         Dictionary<string, int> following = Following(player.GetPlayerName());
 
         var best = new List<GameObject>();
         int fewest = int.MaxValue;
         foreach (GameObject p in prefabs)
         {
-            following.TryGetValue(p.name, out int n);
-            if (n >= cap)
-                continue;
             if (ability.m_maxSpawned > 0
                 && SpawnSystem.GetNrOfInstances(p, ability.transform.position, 0f) >= ability.m_maxSpawned)
                 continue;
+            following.TryGetValue(p.name, out int n);
             if (n < fewest)
             {
                 fewest = n;

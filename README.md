@@ -6,11 +6,11 @@ Config file `BepInEx/config/rkmax.SpiritPick.cfg`, section `General`, key `Mode`
 
 | Value | Summon |
 |---|---|
-| `Fill` (default) | a species still under its cap, fewest followers first |
+| `Fill` (default) | the species with the fewest followers, so casts rotate through the four |
 | `Random` | vanilla: bear, moose, wolf or boar at random |
 | `Bear`, `Moose`, `Wolf`, `Boar` | always that animal |
 
-The game keeps as many followers of each species as the staff's item level and unsummons the oldest of that species past it, so `Fill` reaches the full total (4 species x item level) with one cast per animal. A single species caps at the item level.
+The four animals share one cap: the game keeps as many spirit animals in total as the staff's item level (1 to 4) and unsummons the oldest of any species past it. A level 4 staff gives at most 4 animals, for example 4 bears or one of each.
 
 The file is watched while the game runs: edit `Mode` and the next cast uses it. A message shows the new mode.
 
