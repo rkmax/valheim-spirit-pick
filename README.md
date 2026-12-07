@@ -1,23 +1,31 @@
 # SpiritPick
 
-Valheim BepInEx mod. Choose which animal the Spirit Caller staff summons.
+Choose which animal the Spirit Caller staff summons: bear, moose, wolf or boar.
 
-Config file `BepInEx/config/rkmax.SpiritPick.cfg`, section `General`, key `Mode`:
+## Modes
 
-| Value | Summon |
+| Mode | Summon |
 |---|---|
-| `Fill` (default) | the species with the fewest followers, so casts rotate through the four |
-| `Random` | vanilla: bear, moose, wolf or boar at random |
-| `Bear`, `Moose`, `Wolf`, `Boar` | always that animal |
+| `Fill` (default) | the animal you have fewest of, so your casts rotate through the four |
+| `Random` | like the normal game |
+| `Bear`, `Moose`, `Wolf`, `Boar` | always that one |
 
-The four animals share one cap: the game keeps as many spirit animals in total as the staff's item level (1 to 4) and unsummons the oldest of any species past it. A level 4 staff gives at most 4 animals, for example 4 bears or one of each.
+The four animals share one limit: the staff's level is how many you can have in total, of any kind. A level 4 staff gives you 4, for example 4 bears or one of each. Past that, the oldest one goes away.
 
-The file is watched while the game runs: edit `Mode` and the next cast uses it. A message shows the new mode.
+Change `Mode` while you play and the next cast uses it. A message shows the new mode.
 
-Client only, other players need nothing: the caster's client picks the prefab and spawns it.
+## Install
 
-Build and deploy (game closed): `dotnet build src/SpiritPick -c Release -p:Deploy=true`.
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `SpiritPick.dll` in `BepInEx/plugins`.
+
+Settings: `BepInEx/config/rkmax.SpiritPick.cfg`, key `Mode`.
+
+## Build
+
+```sh
+dotnet build src/SpiritPick -c Release -p:Deploy=true   # close the game first
+```
 
 ## Credits
 
-Original mod, a sibling of [SkeletonPick](https://github.com/rkmax/valheim-skeleton-pick). Written from scratch against Valheim's own code; not based on or inspired by another mod.
+Original mod, made from scratch, a sibling of [SkeletonPick](https://github.com/rkmax/valheim-skeleton-pick). Not based on or inspired by any other mod.
