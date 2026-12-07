@@ -1,0 +1,9 @@
+{
+  "name": "SpiritPick",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/rkmax/valheim-spirit-pick",
+  "description": "Choose which animal the Spirit Caller staff summons: bear, moose, wolf or boar.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351"
+  ]
+}
