@@ -31,6 +31,10 @@ Settings: `BepInEx/config/rkmax.SpiritPick.cfg`, key `Mode`.
 dotnet build src/SpiritPick -c Release -p:Deploy=true   # close the game first
 ```
 
+## More mods
+
+Part of [NO fun mods](https://rkmax.github.io/valheim-no-fun-mods/), the index of my Valheim mods: each one removes something the game makes you suffer.
+
 ## Credits
 
 Original mod, made from scratch, a sibling of [SkeletonPick](https://github.com/rkmax/valheim-skeleton-pick). Not based on or inspired by any other mod.
