@@ -29,3 +29,7 @@ dotnet build src/SpiritPick -c Release -p:Deploy=true   # close the game first
 ## Credits
 
 Original mod, made from scratch, a sibling of [SkeletonPick](https://github.com/rkmax/valheim-skeleton-pick). Not based on or inspired by any other mod.
+
+## License
+
+[MIT](LICENSE)
