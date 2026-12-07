@@ -80,19 +80,22 @@ public class Plugin : BaseUnityPlugin
         _lastMode = mode;
         Log.LogInfo($"Mode changed to {mode}");
         if (Player.m_localPlayer != null && MessageHud.instance != null)
-            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, "Espíritus: " + Label(mode));
+            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, Text.T("Spirits: ", "Espíritus: ") + Label(mode));
     }
 
+    // A species shows the name the game gives its spirit animal, so it follows the game's language.
     private static string Label(string mode)
     {
+        if (SpawnPatch.Species.TryGetValue(mode, out string prefab))
+        {
+            Character animal = ZNetScene.instance?.GetPrefab(prefab)?.GetComponent<Character>();
+            if (animal != null)
+                return Localization.instance.Localize(animal.m_name);
+        }
         switch (mode)
         {
-            case "Fill": return "Rellenar";
-            case "Bear": return "Oso";
-            case "Moose": return "Alce";
-            case "Wolf": return "Lobo";
-            case "Boar": return "Jabalí";
-            default: return "Aleatorio";
+            case "Fill": return Text.T("Fill", "Rellenar");
+            default: return Text.T("Random", "Aleatorio");
         }
     }
 }

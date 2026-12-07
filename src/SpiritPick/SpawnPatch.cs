@@ -12,7 +12,7 @@ internal static class SpawnPatch
 {
     private const string Suffix = "_spiritcaller";
 
-    private static readonly Dictionary<string, string> Species = new Dictionary<string, string>
+    internal static readonly Dictionary<string, string> Species = new Dictionary<string, string>
     {
         { "Bear", "Bjorn" + Suffix },
         { "Moose", "Moose" + Suffix },
