@@ -17,3 +17,7 @@ The file is watched while the game runs: edit `Mode` and the next cast uses it. 
 Client only, other players need nothing: the caster's client picks the prefab and spawns it.
 
 Build and deploy (game closed): `dotnet build src/SpiritPick -c Release -p:Deploy=true`.
+
+## Credits
+
+Original mod, a sibling of [SkeletonPick](https://github.com/rkmax/valheim-skeleton-pick). Written from scratch against Valheim's own code; not based on or inspired by another mod.
