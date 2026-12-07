@@ -16,7 +16,12 @@ Change `Mode` while you play and the next cast uses it. A message shows the new 
 
 ## Install
 
-Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `SpiritPick.dll` in `BepInEx/plugins`.
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/).
+
+Download `SpiritPick-<version>.zip` from [Releases](../../releases), then:
+
+- **r2modman / Thunderstore Mod Manager:** Settings > Import local mod, pick the zip.
+- **Manual:** copy `plugins/SpiritPick.dll` from the zip into `BepInEx/plugins` of your Valheim folder.
 
 Settings: `BepInEx/config/rkmax.SpiritPick.cfg`, key `Mode`.
 
